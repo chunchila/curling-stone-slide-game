@@ -50,7 +50,7 @@ G={layout(){house={x:W/2,y:H*.22,rings:[Math.min(W*.30,130),Math.min(W*.30,130)*
     s.vx+=s.spin*(1-Math.min(.7,sweep))*34*dt;s.spin*=(1-.25*dt);
     if(dec<3){s.vx=0;s.vy=0;s.spin=0;}}
    if(s.x<R+8){s.x=R+8;s.vx=Math.abs(s.vx)*.6;}if(s.x>W-R-8){s.x=W-R-8;s.vx=-Math.abs(s.vx)*.6;}
-   if(s.y>R+44){s.y=R+44;s.vy=Math.abs(s.vy)*.6;}if(s.y>H-R-8){s.y=H-R-8;s.vy=-Math.abs(s.vy)*.6;}}
+   if(s.y<R+44){s.y=R+44;s.vy=Math.abs(s.vy)*.6;}if(s.y>H-R-8){s.y=H-R-8;s.vy=-Math.abs(s.vy)*.6;}}
   for(let i=0;i<stones.length;i++)for(let j=i+1;j<stones.length;j++){const a=stones[i],b=stones[j];if(!a.thrown||!b.thrown)continue;
    const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<R*2){const nx=dx/d,ny=dy/d,ov=(R*2-d)/2;
     a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;
